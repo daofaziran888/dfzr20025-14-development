@@ -453,6 +453,38 @@ class AuditInput(Intake):
     )
 
 
+class ReceiptObjectionInput(Intake):
+    '经办人对已确认回执的具体确认轮次提出异议，交审计员签收、复核与核准更正。'
+    field_1: str = Field(
+        alias='任务编号',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='接收端',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='异议理由',
+        min_length=1,
+    )
+    field_4: str | None = Field(
+        alias='轮次号',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='经办人',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='申请编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='备注',
+        default=None,
+    )
+
+
 class BlacklistInput(Intake):
     '管理违规企业黑名单。'
     field_1: str = Field(
@@ -660,6 +692,7 @@ PAYLOADS = {
     'lease': LeaseInput,
     'callback': CallbackInput,
     'audit': AuditInput,
+    'receipt_objection': ReceiptObjectionInput,
     'blacklist': BlacklistInput,
     'stats': StatsInput,
     'violation': ViolationInput,

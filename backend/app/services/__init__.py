@@ -16,6 +16,7 @@ from app.services.quota import QuotaService
 from app.services.lease import LeaseService
 from app.services.callback import CallbackService
 from app.services.audit import AuditService
+from app.services.receipt_objection import ReceiptObjectionService
 from app.services.blacklist import BlacklistService
 from app.services.stats import StatsService
 from app.services.violation import ViolationService
@@ -38,6 +39,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "lease": LeaseService(),
     "callback": CallbackService(),
     "audit": AuditService(),
+    "receipt_objection": ReceiptObjectionService(),
     "blacklist": BlacklistService(),
     "stats": StatsService(),
     "violation": ViolationService(),

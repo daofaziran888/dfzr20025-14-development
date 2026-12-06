@@ -29,3 +29,9 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 回执异议更正流转携带的结构化引用；普通模块动作不使用这些字段。
+    objection_no: str | None = None
+    decision_no: str | None = None
+    disposition: str | None = None
+    next_handler: str | None = None
+    operator: str | None = None
